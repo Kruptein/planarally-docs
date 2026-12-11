@@ -57,6 +57,11 @@ They now use a custom UI that makes the result stand out much better.
 
 // todo: insert image
 
+The macro UI also got some improvements and now properly handles many entries.
+There is also a search box.
+
+// todo: insert image
+
 ### Fixes
 
 A wide variety of fixes have been made both in PA as well as in the dice library.
@@ -73,6 +78,7 @@ Issues in PA were mostly related to UI quirks:
 - Variables directly followed by dice syntax (e.g. `{prof}d6`) were not rolled correctly
 - Dice autocomplete stopped suggesting after typing an underscore or capital letter
 - Dice autocomplete did not suggest custom data when typing its reference instead of its name
+- The main reroll button in the dice tool did not properly restore the references used, but immediately used the value at the time of the previous roll.
 
 Noteworthy issues in the library:
 
@@ -102,6 +108,24 @@ This release adds simple client side idle detection that only informs the stats 
 
 Lastly a fix was made to prevent funky stat collection when a user is logged in on multiple tabs/devices causing the connect/disconnect stats logic to make wrong assumptions.
 
+## Characters
+
+In PlanarAlly the term "character" has a specific meaning. You can mark shapes specificaly as a "character".
+The only thing this really does currently, is making it appear in the character section of the left sidebar of the main game UI.
+
+The goal is to make this concept be something that represents core (n)pcs and provide players with access to quickly go to or generally interact with their character(s).
+
+This release includes some work towards improving the character concept.
+
+The sidebar section got a refresh and now immediately shows icons for every character you can see.
+It also shows the name of the location if it's on another location.
+
+// show images
+
+The X to remove an entry was moved to a context menu, which also includes a "go to shape" action, which will also allow you to go to the location of the character.
+
+Additionally mods can now add entries to this context menu, allowing quick interaction without having to find the character (or if the character is in some other location).
+
 ## Compendium
 
 A new feature that PA now offers is exclusive to mods, but is noteworthy on its own as it adds new UI that players might want to be aware of.
@@ -126,13 +150,32 @@ The work is absolutely not done yet, but I'm doing my best to improve the API an
 
 Some small QoL updates to the DM settings for mods, making mod management a little bit better.
 
+The DM mod settings will now show the version of the mod API that the PA instance supports.
+
 Uploading a mod that is already present in the campaign, will now replace it for everybody. Previously you first had to uninstall the previous version and then upload the mod.
 
 Each mod can now also be toggled on or off, allowing temporary disabling a mod without having to re-upload the file at a later time.
 
+If a mod is detected as being incompatible with the mod API present or is missing dependencies (see later), it will by default be disabled.
+It can be force-loaded however, as there may be cases where the functionality needed is actually present.
+
 Mods can now declare a Settings UI, that will show up with a cog wheel in the DM settings next to the mod line if present.
 
 Lastly the custom data tab of a shape now has dedicated tabs for data from mods. These are by default read-only, but can be edited if desired.
+
+### Manifest changes
+
+The main manifest (mod.toml) file of a mod has changed slightly.
+The details are in [PR 1960](https://github.com/Kruptein/PlanarAlly/pull/1960).
+
+A mod's tag will now have to be prefixed with a namespace. Official PA mods will be prefixed with `planarally.`.
+The goal is to eventually have a mod register, which can be used to verify that a mod is not modified.
+Until this arrives, the namespace addition is mostly a future-proofing measure.
+
+Additionally a mod can now declare dependencies on other mods.
+This will automatically disable the mod if the dependency is not present.
+
+The mod API version is now also declared in the manifest, allowing mods to check for compatibility.
 
 ### Development
 
@@ -213,6 +256,7 @@ Most of these bugs are related to specific interactions with mods, and thus not 
 
 - Locked shapes were movable by keyboard navigation
 - Changing a shape's asset did not check whether the user has edit access to the shape
+- Changing a shape's asset did not immediately update other UI elements (e.g. characters / initiative)
 
 ### Draw Tool
 
@@ -221,10 +265,13 @@ Most of these bugs are related to specific interactions with mods, and thus not 
 ### Initiative
 
 - Undo of a shape removal, will restore as much as possible of the initiative state of the shape
+- There were some cases where a player editing their initiative, would have their input reset due to some external event
+- The player UI to advance the turn when you own the current shape was missing since a UI rework in 2025
 
 ### Notes
 
 - HTML in notes and their hover annotations could run scripts for other users, it is now sanitized (scripts, event handlers, embeds, styles and forms are removed)
+- When filtering on a shape and changing location, the UI would no longer show the name/icon correctly, but a technical ID.
 
 ### Locations
 
@@ -235,6 +282,26 @@ Most of these bugs are related to specific interactions with mods, and thus not 
 ### Map Tool
 
 - Map tool corrupted the shape's size and position when the drawn rectangle had no width or height (e.g. a click without dragging)
+
+### Vision Tool
+
+The vision tool is supposed to only show when at least 2 different shapes you own exist in the current location.
+This was no longer the case and it would show up at all times.
+
+### Assets
+
+- Dropping an asset on the map, did not clean up some technical stuff, causing some funky behaviour if you change the asset in the same session
+- Edit shares to a folder were not working properly if there were nested folders present
+- The folder navigation UI and urls when navigating shared folders was not showing names as expected
+
+### Render
+
+A bunch of render edge-cases and bugs have been fixed.
+
+- When high DPI is enabled, the render could occlude some areas of the screen after a resize
+- When high DPI is enabled, text was not being rendered at the correct size
+- Some numerical inaccuracies near infinity could cause some random fog lines to appear depending on zoom/pan. Some stability has been added here to prevent most of these.
+- Under specific conditions a shape being moved into (or out of) a client's viewport, could be invisible until a pan is performed.
 
 ### Docker
 
