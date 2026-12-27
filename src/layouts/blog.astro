@@ -1,6 +1,8 @@
 ---
 import dayjs from "dayjs";
+
 import HamburgerMenu from "../components/HamburgerMenu.vue";
+
 import Main from "./main.astro";
 
 const { title, author, date } = Astro.props.content;
@@ -11,20 +13,20 @@ const formattedDate = dayjs(date, "YYYY-MM-DD HH:MM:SS").format("D MMMM YYYY");
 <Main>
     <HamburgerMenu element="blog-aside" toggleClass="open" client:only="vue" />
     <aside id="blog-aside">
-        {
-            headings.map((header) => {
-                return (
-                    <a href={"#" + header.slug} class={"depth-" + header.depth}>
-                        {header.text.slice(1)}
-                    </a>
-                );
-            })
-        }
+        {headings.map((header) => {
+            return (
+                <a href={"#" + header.slug} class={"depth-" + header.depth}>
+                    {header.text.slice(1)}
+                </a>
+            );
+        })}
     </aside>
     <div id="container">
         <main>
             <h1 id="title">{title}</h1>
-            <p id="author">Posted {formattedDate} by {author}</p>
+            <p id="author">
+                Posted {formattedDate} by {author}
+            </p>
             <slot />
         </main>
     </div>
