@@ -1,5 +1,6 @@
 ---
 import dayjs from "dayjs";
+
 import Main from "../../layouts/main.astro";
 const posts = Object.values(import.meta.glob("./*.mdx", { eager: true }))
     .map(({ frontmatter, url }) => ({
@@ -26,19 +27,17 @@ const posts = Object.values(import.meta.glob("./*.mdx", { eager: true }))
             </p>
         </section>
 
-        {
-            posts.map((post) => {
-                return (
-                    <a class="post" href={post.href}>
-                        <div class="title">{post.title}</div>
-                        <div class="excerpt">{post.excerpt}</div>
-                        <div class="date">
-                            Posted {post.date.format("D MMMM YYYY")} by {post.author}
-                        </div>
-                    </a>
-                );
-            })
-        }
+        {posts.map((post) => {
+            return (
+                <a class="post" href={post.href}>
+                    <div class="title">{post.title}</div>
+                    <div class="excerpt">{post.excerpt}</div>
+                    <div class="date">
+                        Posted {post.date.format("D MMMM YYYY")} by {post.author}
+                    </div>
+                </a>
+            );
+        })}
     </main>
 </Main>
 
