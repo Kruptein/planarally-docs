@@ -5,8 +5,7 @@ const paths = [
     {
         href: "/learn/",
         title: "Learn",
-        description:
-            "Step-by-step tutorials for players and DMs. Start here if you're new.",
+        description: "Step-by-step tutorials for players and DMs. Start here if you're new.",
     },
     {
         href: "/docs/",
@@ -16,8 +15,7 @@ const paths = [
     {
         href: "/server/setup/",
         title: "Server",
-        description:
-            "Self-host PlanarAlly, configure your instance, and manage users.",
+        description: "Self-host PlanarAlly, configure your instance, and manage users.",
     },
     {
         href: "/mods/",
@@ -63,45 +61,35 @@ const features = [
 <Main>
     <main>
         <section class="hero">
-            <img
-                id="logo"
-                src="/logos/pa-logo.svg"
-                alt="PlanarAlly logo"
-                data-no-zoom
-            />
+            <img id="logo" src="/logos/pa-logo.svg" alt="PlanarAlly logo" data-no-zoom />
             <h1>PlanarAlly</h1>
             <p class="tagline">
-                An open-source virtual tabletop for tabletop RPGs. Self-host it,
-                play offline, and run immersive games with lighting, vision, and
-                a flexible map system.
+                An open-source virtual tabletop for tabletop RPGs. Self-host it, play offline, and run immersive games
+                with lighting, vision, and a flexible map system.
             </p>
         </section>
 
         <section class="paths">
             <h2>Get started</h2>
             <div class="cards">
-                {
-                    paths.map((path) => (
-                        <a class="card" href={path.href}>
-                            <div class="card-title">{path.title}</div>
-                            <p>{path.description}</p>
-                        </a>
-                    ))
-                }
+                {paths.map((path) => (
+                    <a class="card" href={path.href}>
+                        <div class="card-title">{path.title}</div>
+                        <p>{path.description}</p>
+                    </a>
+                ))}
             </div>
         </section>
 
         <section class="features">
             <h2>Core features</h2>
             <ul>
-                {
-                    features.map((feature) => (
-                        <li>
-                            <a href={feature.href}>{feature.title}</a>
-                            <span> — {feature.description}</span>
-                        </li>
-                    ))
-                }
+                {features.map((feature) => (
+                    <li>
+                        <a href={feature.href}>{feature.title}</a>
+                        <span> — {feature.description}</span>
+                    </li>
+                ))}
             </ul>
         </section>
     </main>

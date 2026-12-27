@@ -1,6 +1,7 @@
 ---
 import HamburgerMenu from "../components/HamburgerMenu.vue";
 import { getDocsNav } from "../doc-structure";
+
 import Main from "./main.astro";
 
 const currentUrl = Astro.url.pathname;
@@ -14,33 +15,16 @@ if (headings === undefined) headings = Astro.props.content.astro.headings;
 <Main>
     <HamburgerMenu element="docs-nav" toggleClass="open" client:only="vue" />
     <nav id="docs-nav">
-        {
-            docs.map((doc) => {
-                if (doc.depth === 1) {
-                    return (
-                        <span
-                            class={
-                                "depth-" +
-                                doc.depth +
-                                (doc.active ? " active" : "")
-                            }
-                        >
-                            {doc.title}
-                        </span>
-                    );
-                }
-                return (
-                    <a
-                        href={doc.path}
-                        class={
-                            "depth-" + doc.depth + (doc.active ? " active" : "")
-                        }
-                    >
-                        {doc.title}
-                    </a>
-                );
-            })
-        }
+        {docs.map((doc) => {
+            if (doc.depth === 1) {
+                return <span class={"depth-" + doc.depth + (doc.active ? " active" : "")}>{doc.title}</span>;
+            }
+            return (
+                <a href={doc.path} class={"depth-" + doc.depth + (doc.active ? " active" : "")}>
+                    {doc.title}
+                </a>
+            );
+        })}
     </nav>
     <div id="container">
         <main style={headings.length <= 1 ? "border-right:none" : ""}>
@@ -48,22 +32,14 @@ if (headings === undefined) headings = Astro.props.content.astro.headings;
         </main>
     </div>
     <aside id="doc-headers" style={headings.length <= 1 ? "display:none" : ""}>
-        {
-            headings.map((header) => {
-                const text = header.text.startsWith("#")
-                    ? header.text.slice(1)
-                    : header.text;
-                return (
-                    <a
-                        href={"#" + header.slug}
-                        class={"depth-" + header.depth}
-                        title={text}
-                    >
-                        {text}
-                    </a>
-                );
-            })
-        }
+        {headings.map((header) => {
+            const text = header.text.startsWith("#") ? header.text.slice(1) : header.text;
+            return (
+                <a href={"#" + header.slug} class={"depth-" + header.depth} title={text}>
+                    {text}
+                </a>
+            );
+        })}
     </aside>
 </Main>
 
@@ -116,10 +92,7 @@ if (headings === undefined) headings = Astro.props.content.astro.headings;
         }
 
         @media (min-width: 1280px) {
-            padding-left: max(
-                2rem,
-                calc(50vw - $sidebar-width - 100px - 500px)
-            );
+            padding-left: max(2rem, calc(50vw - $sidebar-width - 100px - 500px));
             width: max($sidebar-width, calc(50vw - 100px - 500px));
         }
 
