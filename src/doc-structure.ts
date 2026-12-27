@@ -101,7 +101,11 @@ export const docStructure: Record<string, DocsNavigation[]> = {
         {
             title: "Installation",
             path: "/setup",
-            items: [{ title: "Start", path: "/" }, { title: "Self-hosted", path: "/self-hosting/" }, "Managed"],
+            items: [
+                { title: "Start", path: "/" },
+                { title: "Self-hosted", path: "/self-hosting/" },
+                { title: "External Services", path: "/managed/" },
+            ],
         },
         {
             title: "Management",
